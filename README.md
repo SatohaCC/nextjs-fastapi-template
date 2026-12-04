@@ -118,7 +118,7 @@ pnpm --filter frontend start
 
 FastAPI は別のターミナルで `pnpm dev:backend` を実行してください。
 
-Vercel の Git 連携では、この設定を持つリポジトリのルートからデプロイします。初回プレビューでは `/` の表示、`/api/health` のJSON応答、画面の更新操作を確認してください。`pnpm build` は Next.js のビルド検証であり、Vercel 上のサービス結合まで検証するものではありません。
+対話認証・CI のトークン認証とデプロイ結果の確認は [Vercel デプロイ手順](.agents/skills/deploy-to-vercel/SKILL.md) を参照してください。初回プレビューでは `/` の表示、`/api/health` のJSON応答、画面の更新操作を確認してください。`pnpm build` は Next.js のビルド検証であり、Vercel 上のサービス結合まで検証するものではありません。
 
 ## 生成物とキャッシュ
 
