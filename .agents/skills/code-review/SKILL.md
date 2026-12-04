@@ -34,9 +34,9 @@ description: コミット前・PR 作成前・依頼時に差分を独立視点�
    - 秘密情報の混入、意図しないファイル削除・破壊的操作
 3. **リポジトリ規約・契約整合性**
    - コメント・docstring が日本語か（[コーディング規約](../../rules/coding-style.md)）
-   - Backend の責務分離・設定一元化（[Backend 設計ルール](../../rules/backend-architecture.md)）
-   - Frontend 共有 UI の移植性（ドメイン文言・外部状態の混入等）（[Frontend 共有 UI ルール](../../rules/frontend-shared-ui.md)）
-   - Frontend のレイアウト契約・URL 状態同期（[Frontend App Router ルール](../../rules/frontend-app-router.md)）
+   - Backend の責務分離・設定一元化（[Backend 設計ルール](../backend-development/references/backend-architecture.md)）
+   - Frontend 共有 UI の移植性（ドメイン文言・外部状態の混入等）（[Frontend 共有 UI ルール](../frontend-development/references/frontend-shared-ui.md)）
+   - Frontend のレイアウト契約・URL 状態同期（[Frontend App Router ルール](../frontend-development/references/frontend-app-router.md)）
    - 共通ファイル（`layout.tsx`・共有フック・共通部品等）で契約を追加・変更した場合、差分に含まれていない全ルート（`app/**/page.tsx` 等）や呼び出し元が契約を満たしているか
    - モジュール間インターフェース・API スキーマ・フック入出力契約の整合性
    - 対象 Issue がある場合は、差分が担当範囲と受入条件に合っているか、報告された検証結果で各条件を判断できるかを照合する。確認できていない条件と理由はレビュー結果に残す。
