@@ -29,7 +29,7 @@
     "@babel/core": "^8.1.4",
     "@biomejs/biome": "^2.6.9",
     "@playwright/test": "^1.65.2",
-    "@storybook/nextjs-vite": "^10.6.9",
+    "@storybook/nextjs-vite": "^11.0.0",
     "@stylexjs/babel-plugin": "^0.19.2",
     "@stylexjs/postcss-plugin": "^0.19.2",
     "@testing-library/jest-dom": "^8.0.0",
