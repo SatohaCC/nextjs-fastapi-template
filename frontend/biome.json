@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -74,15 +74,23 @@
             "noRestrictedImports": {
               "level": "error",
               "options": {
+                "paths": {
+                  "next": {}
+                },
                 "patterns": [
                   {
                     "group": [
-                      "@/features/*",
-                      "@/app/*",
-                      "@/shared/components/*",
-                      "@/shared/lib/*",
+                      "@/features",
+                      "@/features/**",
+                      "@/app",
+                      "@/app/**",
+                      "@/shared/components",
+                      "@/shared/components/**",
+                      "@/shared/lib",
+                      "@/shared/lib/**",
                       "@tanstack/react-query",
-                      "next/*"
+                      "@tanstack/react-query/**",
+                      "next/**"
                     ],
                     "message": "shared/ui must stay portable and Props-driven."
                   }
@@ -101,16 +109,25 @@
             "noRestrictedImports": {
               "level": "error",
               "options": {
+                "paths": {
+                  "next": {}
+                },
                 "patterns": [
                   {
                     "group": [
-                      "@/features/*",
-                      "@/app/*",
-                      "@/shared/lib/*",
-                      "@/shared/ui/internal/*",
-                      "@ui-sdk/*",
+                      "@/features",
+                      "@/features/**",
+                      "@/app",
+                      "@/app/**",
+                      "@/shared/lib",
+                      "@/shared/lib/**",
+                      "@/shared/ui/internal",
+                      "@/shared/ui/internal/**",
+                      "@ui-sdk",
+                      "@ui-sdk/**",
                       "@tanstack/react-query",
-                      "next/*"
+                      "@tanstack/react-query/**",
+                      "next/**"
                     ],
                     "message": "shared/components must compose shared/ui only and stay Props-driven."
                   }
@@ -132,9 +149,12 @@
                 "patterns": [
                   {
                     "group": [
-                      "@ui-sdk/*",
+                      "@ui-sdk",
+                      "@ui-sdk/**",
                       "@tanstack/react-query",
-                      "@/shared/ui/internal/*",
+                      "@tanstack/react-query/**",
+                      "@/shared/ui/internal",
+                      "@/shared/ui/internal/**",
                       "zod",
                       "zod/**"
                     ],
