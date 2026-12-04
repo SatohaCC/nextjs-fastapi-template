@@ -17,6 +17,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // 開発サーバーとロック・キャッシュを共有しない。
+  distDir: process.env.PLAYWRIGHT_E2E === "1" ? ".next-e2e" : ".next",
   poweredByHeader: false,
   async headers() {
     return [
