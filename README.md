@@ -95,7 +95,7 @@ E2E / Storybook のブラウザ検証前に、初回のみ Chromium をインス
 pnpm --filter frontend exec playwright install chromium
 ```
 
-Linux でシステム依存も導入する場合は `playwright install chromium --with-deps` を使います。E2E はポート 3000 / 8000、Storybook 検証は 6007 を使用します。E2E はローカルで起動済みのサーバーを再利用し、CI では新規起動します。Storybook 検証は常に専用サーバーを起動するため、6007 を空けてください。開発用Storybookの6006とは別ポートです。
+Linux でシステム依存も導入する場合は `playwright install chromium --with-deps` を使います。E2E は専用ポート 13000 / 18000 を使い、起動済みのサーバーは再利用しません。通常の開発用ポート 3000 / 8000 は同時に利用できます。SQLite は E2E の実行ごとに OS の一時ディレクトリに新規作成し、Playwright の終了時に削除します。Storybook 検証は 6007 を使用します。Storybook 検証は常に専用サーバーを起動するため、6007 を空けてください。開発用Storybookの6006とは別ポートです。
 
 ## Vercel
 

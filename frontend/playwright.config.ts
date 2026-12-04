@@ -1,4 +1,20 @@
+import { randomUUID } from "node:crypto";
+import { rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
+
+const frontendOrigin = "http://127.0.0.1:13000";
+const backendPort = 18000;
+const backendOrigin = `http://127.0.0.1:${backendPort}`;
+
+const databasePath = join(tmpdir(), `template-e2e-${randomUUID()}.db`);
+
+process.once("exit", () => {
+  for (const suffix of ["", "-wal", "-shm", "-journal"]) {
+    rmSync(databasePath + suffix, { force: true });
+  }
+});
 
 export default defineConfig({
   testDir: "./e2e",
@@ -8,7 +24,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { outputFolder: "../.cache/playwright-report", open: "never" }]],
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: frontendOrigin,
     trace: "on-first-retry",
   },
   projects: [
@@ -17,19 +33,24 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  // フロントエンドとバックエンドを両方起動して E2E を検証する
+  // 開発用のサーバー・データと分離して、今回のワークツリーを検証する。
   webServer: [
     {
-      command: "pnpm -C .. dev:backend",
-      url: "http://127.0.0.1:8000/api/health",
-      reuseExistingServer: !process.env.CI,
+      command: `pnpm -C ../backend exec python -B -m uvicorn app.main:app --host 127.0.0.1 --port ${backendPort} --log-level info`,
+      wait: { stderr: new RegExp(`Uvicorn running on ${RegExp.escape(backendOrigin)} `) },
+      reuseExistingServer: false,
       timeout: 30_000,
+      env: { CORS_ORIGINS: frontendOrigin, DATABASE_PATH: databasePath },
     },
     {
-      command: "pnpm dev",
-      url: "http://localhost:3000",
-      reuseExistingServer: !process.env.CI,
+      command: "pnpm dev --hostname 127.0.0.1 --port 13000",
+      wait: { stdout: /Ready in / },
+      reuseExistingServer: false,
       timeout: 60_000,
+      env: {
+        BACKEND_URL: backendOrigin,
+        PLAYWRIGHT_E2E: "1",
+      },
     },
   ],
 });
