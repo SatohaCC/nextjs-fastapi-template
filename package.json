@@ -38,6 +38,6 @@
     "check:api-types": "node scripts/generate-api-types.mts --check"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.1.0"
   }
 }
