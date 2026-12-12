@@ -42,6 +42,6 @@
     "eval:agent": "node scripts/eval-agent-loop.mts"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.1.0"
   }
 }
