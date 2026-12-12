@@ -1,20 +1,11 @@
-import { randomUUID } from "node:crypto";
-import { rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
+import { createDisposableE2eDb } from "../scripts/e2e-db.mts";
 
 const frontendOrigin = "http://127.0.0.1:13000";
 const backendPort = 18000;
 const backendOrigin = `http://127.0.0.1:${backendPort}`;
-
-const databasePath = join(tmpdir(), `template-e2e-${randomUUID()}.db`);
-
-process.once("exit", () => {
-  for (const suffix of ["", "-wal", "-shm", "-journal"]) {
-    rmSync(databasePath + suffix, { force: true });
-  }
-});
+const database = createDisposableE2eDb(process.env.E2E_DATABASE_DIR?.trim() || undefined);
+process.once("exit", database.remove);
 
 export default defineConfig({
   testDir: "./e2e",
@@ -36,11 +27,15 @@ export default defineConfig({
   // 開発用のサーバー・データと分離して、今回のワークツリーを検証する。
   webServer: [
     {
-      command: `pnpm -C ../backend exec python -B -m uvicorn app.main:app --host 127.0.0.1 --port ${backendPort} --log-level info`,
+      command: "node ../scripts/start-e2e-backend.mts",
       wait: { stderr: new RegExp(`Uvicorn running on ${RegExp.escape(backendOrigin)} `) },
       reuseExistingServer: false,
       timeout: 30_000,
-      env: { CORS_ORIGINS: frontendOrigin, DATABASE_PATH: databasePath },
+      env: {
+        CORS_ORIGINS: frontendOrigin,
+        E2E_BACKEND_PORT: String(backendPort),
+        E2E_DATABASE_PATH: database.databasePath,
+      },
     },
     {
       command: "pnpm dev --hostname 127.0.0.1 --port 13000",

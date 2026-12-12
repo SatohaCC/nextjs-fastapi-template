@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -125,6 +126,8 @@ jobs:
         run: pnpm --filter frontend exec playwright install-deps chromium
 
       - name: E2E Test
+        env:
+          E2E_DATABASE_DIR: ${{ runner.temp }}
         run: pnpm test:e2e
 
       - name: Upload Playwright E2E artifacts on failure
