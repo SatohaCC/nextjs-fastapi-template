@@ -7,8 +7,9 @@
 GitHub Issue を新規起票する直前に、目的に合うテンプレートを開いて必須項目と既定ラベルを確認し、起票後は GitHub 上の本文とラベルを確認する。
 
 - **バグ報告**: [bug_report.yml](../../../../.github/ISSUE_TEMPLATE/bug_report.yml) — 再現手順、期待する動作、実際の動作を記録する。
-- **機能追加・改善要望**: [feature_request.yml](../../../../.github/ISSUE_TEMPLATE/feature_request.yml) — 依頼全体の課題、実現したいこと、対象範囲、受入条件、根拠、未決事項を記録する。
-- **作業タスク**: [work_item.yml](../../../../.github/ISSUE_TEMPLATE/work_item.yml) — 個別にレビューする作業の範囲、成果物、完了条件と検証方法、必要な依存関係を記録する。サブ Issue に分ける場合は、対応する親 Issue や合意済みの要求を参照する。
+- **機能追加・改善要望**: [feature_request.yml](../../../../.github/ISSUE_TEMPLATE/feature_request.yml) — 業務課題と対象範囲、技術メモ、受入条件と根拠を分けて記録する。
+- **作業タスク**: [work_item.yml](../../../../.github/ISSUE_TEMPLATE/work_item.yml) — 業務上のゴール、技術方針と成果物、業務・システムの受入条件とテスト案を分けて記録する。分割時は、親 Issue や合意済みの要求を参照する。
+- 既存 Issue を分割または新様式に移行するときは、元の受入条件とテスト案を各 Issue へ対応付け、引き継ぎ漏れを確認する。
 
 ### ラベル運用
 
@@ -16,6 +17,11 @@ GitHub Issue を新規起票する直前に、目的に合うテンプレート�
 - 主たる種別は 1 つ（例: バグなら `bug`、機能追加・改善なら `enhancement`、ドキュメントなら `documentation`）を付ける。
 - アクセシビリティに関わる場合は `accessibility`、追加情報が必要なら `question` など、補助ラベルは必要時のみ追加する。
 - `.github/ISSUE_TEMPLATE/*.yml` に `labels:` が設定されている場合はそれを必ず付与する。
+- 難易度は [難易度ラベルの判定と付与](../../github-issue-workflow/SKILL.md#難易度ラベルの判定と付与) に従い、既存の `difficulty: low`、`difficulty: medium`、`difficulty: high` から選ぶ。
+
+### T3 Code での着手
+
+- 難易度ラベルを1件付けた実装単位を候補にし、受入条件、先行作業、着手承認を確認する。自動着手を設定する場合も、親 Issue、難易度が未確定の Issue、先行作業が完了していない Issue を実行対象から外す。
 
 ## 2. コードレビュー時に渡すプロジェクト固有情報
 
@@ -35,7 +41,7 @@ GitHub Issue を新規起票する直前に、目的に合うテンプレート�
 - `gh issue create --body-file` や `gh pr create --body-file`、REST API 更新で使う一時本文ファイルは、リポジトリ作業ツリー外（スクラッチディレクトリ等）に作成し、`pnpm check:paths` 違反や未追跡ファイル混入を防ぐ。
 - Stacked PR の先行ブランチに修正が入った場合は、force-push を避け、先行ブランチを後続ブランチにマージして同期する。後続 PR のベースに対する差分が担当範囲だけであることを確認し、影響する検証を再実行してから後続ブランチを push する。
 - PR 作成後に対象 Issue・ベース・差分を確認する。PR 作成後と PR ブランチへの追加 push 後は、そのコミットの CI を `gh pr checks <番号> --watch` などで確認する。失敗または実行待ちのチェックがあれば、対応が必要なものと結果を記録する。
-- PR 作成後や追加 push 後の確認では、対象 PR に提出済みのレビュー指摘があるかも確認する。
+- PR 作成後や追加 push 後は、CI の確認直後にもレビューコメントと提出済みレビューを読み返し、その間に届いた指摘を確認する。
 - **Stacked PR の順次マージ手順**:
   - 先行 PR と後続 PR を順にマージするときは、必ず既定ブランチ（`main`）をベースとする PR に切り替えてからマージする（旧作業ブランチ向けのままマージしない）。
   - Stacked PR の履歴整合を保つためリポジトリで許可されている場合は履歴が残るマージコミット（`--merge`）を使い、1 件マージするごとに次の PR のベースを `main` へ切り替え、`mergeStateStatus: CLEAN`・CI 全通過・PR 本文の `Closes #番号` 確定を確認してから次をマージする。
