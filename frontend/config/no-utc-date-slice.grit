@@ -1,0 +1,7 @@
+or {
+  `$d.toISOString().slice(0, 10)`,
+  `$d.toISOString().substring(0, 10)`,
+  `$d.toISOString().split("T")[0]`
+} as $call where {
+  register_diagnostic(span=$call, message="日付を整形する前に必要なタイムゾーンを明示してください。画面表示には timeZone を指定した Intl.DateTimeFormat などを使えます。")
+}
