@@ -25,10 +25,15 @@ CLI を使う場合は、リンク済みディレクトリまたは環境変数�
 | 指定されたカスタム環境 | `vercel deploy --environment=<environment-name> --no-wait` |
 | 明示された Production | `vercel deploy --prod --no-wait` |
 
-認証エラーが出た場合は、対象プロジェクトで使える認証を確立してから再実行する。[vercel deploy](https://vercel.com/docs/cli/deploy) · [認証なしの一時デプロイ](https://vercel.com/docs/deployments/deploy-without-logging-in)
+認証エラーが出た場合は、対象プロジェクトで使える認証を確立してから再実行する。公開できるサンプルの一時公開を依頼された場合は、未認証・未リンクのローカル環境で `vercel deploy --temporary` を使える。対象は一時 Production 環境になる。[vercel deploy](https://vercel.com/docs/cli/deploy#temporary)
 
 ## 3. 結果を確認する
 
 - 今回返った ID または URL で `vercel inspect <deployment-id-or-url> --wait` を実行する。対象のプロジェクト、環境、ビルド結果を照合する。処理中なら同じ ID で確認を続け、失敗時は同じデプロイのビルドログを調べる。[vercel inspect](https://vercel.com/docs/cli/inspect)
 - 報告には確認した環境、結果、共有が許されたデプロイ URL を記す。一時デプロイでは有効期限も記す。所有権取得用リンクやアクセス用の秘密は公開する報告に含めない。
 - 環境変数やドメインの作業も依頼された場合は、対象環境・プロジェクトを確認して個別の CLI リファレンスを使う。[環境変数](https://vercel.com/docs/cli/env) · [ドメイン](https://vercel.com/docs/cli/domains)
+
+## 4. 段階リリースと復旧の確認
+
+- このテンプレートの FastAPI は起動時に SQLite に接続する。使い捨ての Preview では `DATABASE_PATH=:memory:` を設定し、基本画面、`/api/health`、エラーの JSON 形式を確認する。デプロイ先で永続化が必要な場合は、永続ストアに対応するアダプターとスキーマ運用を先に用意する。[Vercel Functions のファイルシステム](https://vercel.com/docs/functions/runtimes#file-system-support)
+- Production への反映時は、直前の正常なデプロイ ID と復旧方法を把握しておく。反映後に 5xx とリクエスト ID を確認し、異常時はデプロイの巻き戻しと DB の互換性を併せて判断する。[Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)
