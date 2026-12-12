@@ -1,6 +1,6 @@
 # プロジェクトの作業ルール
 
-変更を伴う開発は [dev-workflow Skill](.agents/skills/dev-workflow/SKILL.md) を入口とする。変更領域に応じた技術規約と検証手順はそこから参照する。
+複数工程や変更を伴う開発は [dev-workflow Skill](.agents/skills/dev-workflow/SKILL.md) を入口とし、適用する Skill が明らかなら同時に読む。参照・要約など単発の作業は該当する Skill を直接読んでよい。プロジェクト固有手順が必要な場合は、[Issue・PR・レビュー](.agents/skills/dev-workflow/references/project-context.md)、[検証](.agents/skills/dev-workflow/references/verification.md)、[コミット前のリンター化判断](.agents/skills/dev-workflow/references/lint-review-gate.md) のうち該当する手順も読む。
 
 ## 開発作業
 
