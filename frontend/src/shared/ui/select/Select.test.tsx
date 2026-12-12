@@ -10,20 +10,13 @@ const items = [
 ];
 
 describe("Select", () => {
-  const getAnimations = Element.prototype.getAnimations;
-  const scrollIntoView = Element.prototype.scrollIntoView;
   let popoverStyle: HTMLStyleElement | null = null;
   beforeAll(() => {
-    // jsdomにないWeb Animations API・scrollIntoView・Popover表示スタイルを補う。
-    Element.prototype.getAnimations = () => [];
-    Element.prototype.scrollIntoView = () => {};
     popoverStyle = document.createElement("style");
     popoverStyle.textContent = "[popover][data-open] { display: block !important; }";
     document.head.append(popoverStyle);
   });
   afterAll(() => {
-    Element.prototype.getAnimations = getAnimations;
-    Element.prototype.scrollIntoView = scrollIntoView;
     popoverStyle?.remove();
   });
   it("トリガーを開いて選択肢を選び、onValueChangeを呼び出す", async () => {

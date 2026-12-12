@@ -8,18 +8,15 @@ import { Tooltip } from "./Tooltip";
 const overrides = stylex.create({ width: (width: number) => ({ width }) });
 
 describe("Tooltip", () => {
-  const getAnimations = Element.prototype.getAnimations;
   let popoverStyle: HTMLStyleElement | null = null;
 
   beforeAll(() => {
-    Element.prototype.getAnimations = () => [];
     popoverStyle = document.createElement("style");
     popoverStyle.textContent = "[popover][data-open] { display: block !important; }";
     document.head.append(popoverStyle);
   });
 
   afterAll(() => {
-    Element.prototype.getAnimations = getAnimations;
     popoverStyle?.remove();
   });
 

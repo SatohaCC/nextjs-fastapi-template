@@ -60,6 +60,10 @@ description: このリポジトリでの開発作業、Issue 参照・起票・�
    - 具体的な PR 提出・ベースブランチ・Stacked PR 同期・`gh pr edit` フォールバック・CI 確認の手順は [プロジェクト固有手順](references/project-context.md) に従う。
    - 提出後や追加 push 後にレビュー指摘が見つかった場合や、既存 PR のレビュー対応を依頼された場合は、[github-pr-review-response](../github-pr-review-response/SKILL.md) を使い、各指摘の返信確認まで進める。
 
+## 規約追加時の検証手段
+
+規約を追加する前に、型と構文（層1）、静的解析（層2）、テスト（層3）、形式検証（層4）、ランタイム制約（層5）、CI とフィードバック（層6）の順に、自動で判定できるか確認する。文書やレビュー（層7）では、変更の契約・意味・例外など、自動判定が難しい項目を扱う。
+
 ## 変更領域別の Skill 選択表（オンデマンド読込）
 
 変更対象に関係する行だけを読む。関係ない領域の Skill は読み込まない。
@@ -69,11 +73,14 @@ description: このリポジトリでの開発作業、Issue 参照・起票・�
 | 対象領域・論点 | Skill または参照先 |
 | --- | --- |
 | Backend の変更・レビュー | [backend-development](../backend-development/SKILL.md) |
+| 集約・不変条件・オニオンアーキテクチャの設計 | [ddd-onion-bestpractices](../ddd-onion-bestpractices/SKILL.md) |
 | 認可・テナント境界・機密データ・ドメイン不変条件 | [secure-by-design-ddd-review](../secure-by-design-ddd-review/SKILL.md) |
 | Frontend の変更・レビュー | [frontend-development](../frontend-development/SKILL.md) |
 | Material Design 3 の設計・実装・レビュー | [material-design-3](../material-design-3/SKILL.md) |
 | Vercel へのデプロイ（対話認証・トークン認証） | [deploy-to-vercel](../deploy-to-vercel/SKILL.md) |
 | 文体レビュー | [文体レビュー](../writing-guidelines/SKILL.md) |
+| リポジトリ横断の AST コードモッド | [AST コードモッド運用方針](references/codemods.md) |
+| 軽量形式検証 | [形式検証運用方針](references/formal-verification.md) |
 
 ## 合意済みの要求が変わるとき
 
