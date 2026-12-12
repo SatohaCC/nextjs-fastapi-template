@@ -13,8 +13,6 @@ import {
   updateTask,
 } from "./tasksApi";
 
-export { DEFAULT_TASK_FILTERS };
-
 const EMPTY_TASKS: readonly TaskItem[] = [];
 
 /** タスク一覧取得と作成・更新・削除ミューテーションを統合するカスタムフック。 */

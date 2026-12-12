@@ -14,22 +14,15 @@ const items: readonly MenuEntry[] = [
 ];
 
 describe("Menu", () => {
-  const getAnimations = Element.prototype.getAnimations;
-  const scrollIntoView = Element.prototype.scrollIntoView;
   let popoverStyle: HTMLStyleElement | null = null;
 
   beforeAll(() => {
-    // jsdom にない Web Animations API・scrollIntoView・Popover 表示スタイルを補う。
-    Element.prototype.getAnimations = () => [];
-    Element.prototype.scrollIntoView = () => {};
     popoverStyle = document.createElement("style");
     popoverStyle.textContent = "[popover][data-open] { display: block !important; }";
     document.head.append(popoverStyle);
   });
 
   afterAll(() => {
-    Element.prototype.getAnimations = getAnimations;
-    Element.prototype.scrollIntoView = scrollIntoView;
     popoverStyle?.remove();
   });
 
