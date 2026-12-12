@@ -40,17 +40,13 @@ function FocusTargetDialog() {
 }
 
 describe("Dialog", () => {
-  const getAnimations = Element.prototype.getAnimations;
   let popoverStyle: HTMLStyleElement | null = null;
   beforeAll(() => {
-    // jsdomにないWeb Animations APIとPopover表示スタイルをテスト環境向けに補う。
-    Element.prototype.getAnimations = () => [];
     popoverStyle = document.createElement("style");
     popoverStyle.textContent = "[popover][data-open] { display: block !important; }";
     document.head.append(popoverStyle);
   });
   afterAll(() => {
-    Element.prototype.getAnimations = getAnimations;
     popoverStyle?.remove();
   });
   it("トリガーで開き、閉じる操作とEscapeで閉じてトリガーへフォーカスを戻す", async () => {

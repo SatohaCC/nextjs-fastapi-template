@@ -116,3 +116,35 @@ def test_run_mutation_suite_copies_alembic_dependencies(tmp_path: Path) -> None:
     )
     assert report.total == 1
     assert report.killed == 1
+
+
+def test_mutation_suite_counts_a_module_import_failure(tmp_path: Path) -> None:
+    """変異で起きる読み込み失敗を検出と数え、後続の変異も評価する。"""
+    runner = _load_mutation_module()
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "__init__.py").touch()
+    (app / "rule.py").write_text(
+        "ENABLED = True\n"
+        "if not ENABLED:\n"
+        "    raise RuntimeError('disabled')\n"
+        "UNUSED = False\n",
+        encoding="utf-8",
+    )
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_rule.py").write_text(
+        "from app.rule import ENABLED\n\n"
+        "def test_enabled():\n"
+        "    assert ENABLED\n",
+        encoding="utf-8",
+    )
+
+    report = runner.run_mutation_suite(
+        backend_root=tmp_path,
+        target_relative="app/rule.py",
+        test_paths=["tests/test_rule.py"],
+    )
+    assert report.total == 2
+    assert report.killed == 1
+    assert [mutant.lineno for mutant in report.survived] == [4]

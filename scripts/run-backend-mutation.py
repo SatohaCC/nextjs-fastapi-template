@@ -128,6 +128,7 @@ def _run_pytest_with_overlay(
         "no:cacheprovider",
         "-q",
         "--no-header",
+        "--continue-on-collection-errors",
         "-x",
         *test_paths,
     ]

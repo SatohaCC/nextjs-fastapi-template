@@ -40,14 +40,10 @@ function makeTask(patch: Partial<TaskItem> = {}): TaskItem {
 }
 
 describe("TasksWorkspace", () => {
-  const getAnimations = Element.prototype.getAnimations;
-  const scrollIntoView = Element.prototype.scrollIntoView;
   const originalResizeObserver = globalThis.ResizeObserver;
   let popoverStyle: HTMLStyleElement | null = null;
 
   beforeAll(() => {
-    Element.prototype.getAnimations = () => [];
-    Element.prototype.scrollIntoView = () => {};
     globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
     popoverStyle = document.createElement("style");
     popoverStyle.textContent = "[popover][data-open] { display: block !important; }";
@@ -55,8 +51,6 @@ describe("TasksWorkspace", () => {
   });
 
   afterAll(() => {
-    Element.prototype.getAnimations = getAnimations;
-    Element.prototype.scrollIntoView = scrollIntoView;
     globalThis.ResizeObserver = originalResizeObserver;
     popoverStyle?.remove();
   });
