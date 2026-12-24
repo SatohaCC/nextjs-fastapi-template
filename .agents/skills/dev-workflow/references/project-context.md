@@ -9,6 +9,7 @@ GitHub Issue を新規起票する直前に、目的に合うテンプレート�
 - **バグ報告**: [bug_report.yml](../../../../.github/ISSUE_TEMPLATE/bug_report.yml) — 再現手順、期待する動作、実際の動作を記録する。
 - **機能追加・改善要望**: [feature_request.yml](../../../../.github/ISSUE_TEMPLATE/feature_request.yml) — 業務課題と対象範囲、技術メモ、受入条件と根拠を分けて記録する。
 - **作業タスク**: [work_item.yml](../../../../.github/ISSUE_TEMPLATE/work_item.yml) — 業務上のゴール、技術方針と成果物、業務・システムの受入条件とテスト案を分けて記録する。分割時は、親 Issue や合意済みの要求を参照する。
+- **保全タスク（振る舞い不変）**: [maintenance.yml](../../../../.github/ISSUE_TEMPLATE/maintenance.yml) — 目的を必須とし、変えるもの／変えないもの、保全条件・受入条件（AC）、未決事項、参照先を記録する。
 - 既存 Issue を分割または新様式に移行するときは、元の受入条件とテスト案を各 Issue へ対応付け、引き継ぎ漏れを確認する。
 
 ### ラベル運用
@@ -18,10 +19,13 @@ GitHub Issue を新規起票する直前に、目的に合うテンプレート�
 - アクセシビリティに関わる場合は `accessibility`、追加情報が必要なら `question` など、補助ラベルは必要時のみ追加する。
 - `.github/ISSUE_TEMPLATE/*.yml` に `labels:` が設定されている場合はそれを必ず付与する。
 - 難易度は [難易度ラベルの判定と付与](../../github-issue-workflow/SKILL.md#難易度ラベルの判定と付与) に従い、既存の `difficulty: low`、`difficulty: medium`、`difficulty: high` から選ぶ。
+- **精査状態ラベル（`refining` / `ready`）**:
+  - 起票時は `refining`（対話精査中）を付与し、振る舞いに影響する未決事項がゼロになり全 AC・範囲外が揃ったら `refining` を外して `ready` へ遷移させる。
+  - **`ready` にならないと実装着手しない**。実装中に新たな未決事項や仕様上の反例が見つかった場合は、`ready` を外して `refining` へ差し戻す。
 
 ### T3 Code での着手
 
-- 難易度ラベルを1件付けた実装単位を候補にし、受入条件、先行作業、着手承認を確認する。自動着手を設定する場合も、親 Issue、難易度が未確定の Issue、先行作業が完了していない Issue を実行対象から外す。
+- `ready` が付いた実装単位を候補にし、受入条件、先行作業、着手承認を確認する。`refining` の Issue、難易度が未確定の Issue、先行作業が完了していない Issue を実行対象から外す。自動着手を設定する場合も、親 Issue は対象から外す。
 
 ## 2. コードレビュー時に渡すプロジェクト固有情報
 
