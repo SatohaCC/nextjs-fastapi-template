@@ -28,7 +28,7 @@ body:
     id: technical_scope
     attributes:
       label: 技術方針・変更範囲・成果物
-      description: 設計方針、変更するレイヤー・API・ファイル、PR で確認できる技術的な成果物を記載してください。着手前のトリアージでは changed_files_estimate と complexity_rationale を追記してください。
+      description: 設計方針、変更するレイヤー・API・ファイル、PR で確認できる技術的な成果物を記載してください。着手前のトリアージでは changed_files_estimate と難易度根拠（difficulty low・medium・high の選択理由）を追記してください。
     validations:
       required: true
   - type: textarea
