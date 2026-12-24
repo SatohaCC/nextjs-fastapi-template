@@ -14,9 +14,50 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check-and-test:
-    name: Check & Unit Test
+  changes:
+    name: Detect Changes
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run_heavy: ${{ steps.filter.outputs.run_heavy }}
+      run_storybook: ${{ steps.filter.outputs.run_storybook }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check if code/config files changed
+        id: filter
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "run_heavy=true" >> "$GITHUB_OUTPUT"
+            echo "run_storybook=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CHANGED=$(git diff --no-renames --name-only "origin/${{ github.base_ref }}...HEAD")
+          if [ -z "$CHANGED" ]; then
+            echo "run_heavy=true" >> "$GITHUB_OUTPUT"
+            echo "run_storybook=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          NON_DOCS=$(echo "$CHANGED" | grep -vE '(\.md$|^.agents/)' || true)
+          if [ -n "$NON_DOCS" ]; then
+            echo "run_heavy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_heavy=false" >> "$GITHUB_OUTPUT"
+          fi
+          # バックエンドのみの変更時は Storybook をスキップする
+          FRONTEND_OR_ROOT=$(echo "$NON_DOCS" | grep -vE '^(backend/|compose\.yaml$|ruff\.toml$)' || true)
+          if [ -n "$FRONTEND_OR_ROOT" ]; then
+            echo "run_storybook=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_storybook=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
@@ -43,15 +84,112 @@ jobs:
       - name: Install dependencies (Frontend & Backend)
         run: pnpm install --frozen-lockfile
 
+      - name: Cache tool caches (mypy, ruff, tsbuildinfo)
+        uses: actions/cache@v6
+        with:
+          path: |
+            .cache/mypy
+            .cache/ruff
+            .cache/tsconfig.scripts.tsbuildinfo
+          key: check-cache-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            check-cache-${{ runner.os }}-
+
       - name: Check paths, lint, typecheck, format & API types
         run: pnpm check
 
-      - name: Run unit tests
+  test:
+    name: Unit & Integration Test
+    needs: changes
+    if: needs.changes.outputs.run_heavy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Get pnpm store directory
+        id: pnpm-store
+        shell: bash
+        run: echo "store_path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.store_path }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'backend/pylock.toml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install dependencies (Frontend & Backend)
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit and SQLite integration tests
         run: pnpm test
+
+  postgres-integration:
+    name: PostgreSQL Integration Test
+    needs: changes
+    if: needs.changes.outputs.run_heavy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: template
+          POSTGRES_PASSWORD: template
+          POSTGRES_DB: template
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U template -d template"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Get pnpm store directory
+        id: pnpm-store
+        shell: bash
+        run: echo "store_path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.store_path }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'backend/pylock.toml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install dependencies (Frontend & Backend)
+        run: pnpm install --frozen-lockfile
+
+      - name: Run PostgreSQL integration tests
+        env:
+          TEST_POSTGRES_URL: postgresql+psycopg://template:template@127.0.0.1:5432/template
+        run: pnpm -C backend exec python -B -m pytest tests/integration/test_postgres_integration.py
 
   build:
     name: Next.js Build
+    needs: changes
+    if: needs.changes.outputs.run_heavy == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -83,7 +221,10 @@ jobs:
 
   e2e:
     name: E2E Test
+    needs: changes
+    if: needs.changes.outputs.run_heavy == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -143,7 +284,10 @@ jobs:
 
   storybook:
     name: Storybook Browser Test
+    needs: changes
+    if: needs.changes.outputs.run_storybook == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 

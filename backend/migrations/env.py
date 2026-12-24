@@ -1,5 +1,8 @@
+import os
+
 from alembic import context
-from sqlalchemy.engine import Connection
+from sqlalchemy import create_engine
+from sqlalchemy.engine import Connection, make_url
 
 from app.clients.task_database import (
     create_task_engine,
@@ -16,10 +19,25 @@ def run_with_connection(connection: Connection) -> None:
         context.run_migrations()
 
 
+def run_postgres_migrations(postgres_url: str) -> None:
+    """DATABASE_URL が指定された場合に PostgreSQL へマイグレーションを実行する。"""
+    engine = create_engine(make_url(postgres_url))
+    try:
+        with engine.connect() as connection:
+            run_with_connection(connection)
+    finally:
+        engine.dispose()
+
+
 def run_migrations() -> None:
     connection = context.config.attributes.get("connection")
     if connection is not None:
         run_with_connection(connection)
+        return
+
+    postgres_url = os.environ.get("DATABASE_URL", "").strip()
+    if postgres_url:
+        run_postgres_migrations(postgres_url)
         return
 
     database_path = load_settings().database_path
