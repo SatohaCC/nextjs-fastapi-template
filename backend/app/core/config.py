@@ -18,6 +18,14 @@ class _EnvironmentSettings(BaseSettings):
     docs_enabled: bool = Field(default=True, validation_alias="DOCS_ENABLED")
     log_level: str = Field(default=_DEFAULT_LOG_LEVEL, validation_alias="LOG_LEVEL")
     database_path: str = Field(default=_DEFAULT_DATABASE_PATH, validation_alias="DATABASE_PATH")
+    database_url: str = Field(default="", validation_alias="DATABASE_URL")
+
+    @property
+    def effective_database_target(self) -> str:
+        """接続先 URL が指定されていれば優先し、未指定時は SQLite パスを返す。"""
+        if self.database_url.strip():
+            return self.database_url.strip()
+        return self.database_path
 
     @field_validator("cors_origins", mode="before")
     @classmethod
@@ -50,6 +58,11 @@ class _EnvironmentSettings(BaseSettings):
     @classmethod
     def _parse_database_path(cls, raw: str) -> str:
         return raw.strip() or _DEFAULT_DATABASE_PATH
+
+    @field_validator("database_url")
+    @classmethod
+    def _parse_database_url(cls, raw: str) -> str:
+        return raw.strip()
 
 
 class Settings(_EnvironmentSettings):
