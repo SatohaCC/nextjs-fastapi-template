@@ -9,7 +9,7 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine
 
-_ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
+_ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
 
 
 def _postgres_url() -> str:
