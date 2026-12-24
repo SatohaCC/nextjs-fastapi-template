@@ -34,7 +34,25 @@ VS Code では、`pnpm install` 後に `Python: Select Interpreter` から `back
 
 開発時は Next.js が `/api/*` を Backend に転送します。転送先を変更する場合は、ルートの `.env.example` を `frontend/.env.local` にコピーし、`BACKEND_URL` を編集して Frontend を再起動してください。Next.js は `frontend/` をアプリのルートとして環境変数を読み込みます。
 
-Backend は `pydantic-settings` でプロセス環境変数を検証します。`.env.example` を参考に、許可する Origin をカンマ区切りで指定する `CORS_ORIGINS`（既定値 `http://localhost:3000` と `http://127.0.0.1:3000`）、API ドキュメント公開を切り替える `DOCS_ENABLED`（既定値 `true`）、ログレベルの `LOG_LEVEL`（既定値 `INFO`）、SQLite ファイルの `DATABASE_PATH`（既定値 `data/app.db`）を設定できます。テストでは `create_app(Settings(...))` で設定を明示的に渡せます。
+Backend は `pydantic-settings` でプロセス環境変数を検証します。`.env.example` を参考に、許可する Origin をカンマ区切りで指定する `CORS_ORIGINS`（既定値 `http://localhost:3000` と `http://127.0.0.1:3000`）、API ドキュメント公開を切り替える `DOCS_ENABLED`（既定値 `true`）、ログレベルの `LOG_LEVEL`（既定値 `INFO`）、SQLite ファイルの `DATABASE_PATH`（既定値 `data/app.db`）を設定できます。PostgreSQL を使う場合は `DATABASE_URL` を指定すると `DATABASE_PATH` より優先されます。テストでは `create_app(Settings(...))` で設定を明示的に渡せます。
+
+## ローカル開発基盤（PostgreSQL・OTEL）
+
+既定は SQLite のまま起動できます。PostgreSQL を使う場合は Docker Compose で起動します。
+
+```powershell
+pnpm dev:ready
+```
+
+`dev:ready` は `db:up`（PostgreSQL 起動）→ `db:migrate`（マイグレーション適用）→ `pnpm dev`（Frontend・Backend 起動）を順に実行します。個別に操作する場合は `pnpm db:up` / `pnpm db:down` を使います。PostgreSQL へ切り替えるときは `DATABASE_URL`（例: `postgresql://template:template@127.0.0.1:5432/template`）を設定してください。Alembic は `DATABASE_URL` が指定されると PostgreSQL へマイグレーションします。
+
+OpenTelemetry のコレクターと Jaeger は `observability` プロファイルで任意に起動できます。
+
+```powershell
+pnpm otel:up
+```
+
+停止するときは `pnpm otel:down` を使います。
 
 ### タスク DB のマイグレーション
 
