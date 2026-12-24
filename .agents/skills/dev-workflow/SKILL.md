@@ -25,6 +25,10 @@ description: このリポジトリでの開発作業、Issue 参照・起票・�
 | コミットメッセージ案の作成・修正のみ | [git-commit](../git-commit/SKILL.md)（Conventional Commits 節のみ） | ステージ済み差分・変更内容 |
 | Git コミットの実行 | [code-review](../code-review/SKILL.md) → [git-commit](../git-commit/SKILL.md) | [リンター化判断ゲート](references/lint-review-gate.md) |
 | PR レビュー指摘の確認・対応・返信 | [github-pr-review-response](../github-pr-review-response/SKILL.md) | 対象 PR 番号・リポジトリ |
+| Issue の対話精査（`refining` → `ready`） | [issue-refinement](../issue-refinement/SKILL.md) | 対象 Issue（`refining` 状態） |
+| 実装前の事前調査パック作成（読み取り専用） | [pre-impl-research](../pre-impl-research/SKILL.md) | 対象 Issue、[検証手順](references/verification.md) |
+| TDD の Green 実装・検証（テスト改変禁止） | [tdd-green-impl](../tdd-green-impl/SKILL.md) | 対象 Issue（AC）・Red テストと実行結果、[検証手順](references/verification.md) |
+| Stacked PR の作成・同期・マージ | [gh-stack](../gh-stack/SKILL.md) | [プロジェクト固有手順](references/project-context.md)（Stacked PR の手順） |
 
 ## 着手から PR 提出まで（標準開発フロー）
 
@@ -40,6 +44,7 @@ description: このリポジトリでの開発作業、Issue 参照・起票・�
    - [test-design](../test-design/SKILL.md) を使い、担当する受入条件からケース案または確認操作を選ぶ。各ケースを受入条件 ID に対応付け、前提、操作、期待結果、検証レベルを Issue またはリンク先に残す。セキュリティに関わる変更では、該当する許可・拒否、不変条件、拒否時の非開示や保存状態も確認対象にする。
    - 未決事項と影響する条件を記録し、確定済み条件のケース設計を進める。小規模な変更は対象 Issue に受入条件と短い確認手順を記載すればよい。
    - 複数に分けた場合は、GitHub 上の親子関係とケース案を確認したうえで、親子 Issue の URL、対象範囲、受入条件、ケース案を提示し、着手するサブ Issue の承認をユーザーに求める。承認済みのサブ Issue を実装する。既存のサブ Issue を指定した着手依頼は、当該 Issue の着手承認とする。
+   - 実装対象は `ready` ラベルの付いた Issue に限る（`refining` のまま着手しない）。実装中に新たな未決事項・設計判断・テスト仕様の反例が出たら、テストを書き換えず停止・上位へ返し、`ready` を外して `refining` へ差し戻す。
 4. **作業単位ごとに調査・設計・実装する。**
    - 作業ブランチ一つに、対象の Issue またはサブ Issue 一件を対応させる。
    - 実装前に [AGENTS.md](../../../AGENTS.md) と対象ディレクトリの AGENTS.md を確認し、下の「変更領域別の Skill 選択表」から該当する Skill を読み、担当の完了条件に沿って進める。
@@ -81,6 +86,10 @@ description: このリポジトリでの開発作業、Issue 参照・起票・�
 | 文体レビュー | [文体レビュー](../writing-guidelines/SKILL.md) |
 | リポジトリ横断の AST コードモッド | [AST コードモッド運用方針](references/codemods.md) |
 | 軽量形式検証 | [形式検証運用方針](references/formal-verification.md) |
+| Issue の対話精査 | [issue-refinement](../issue-refinement/SKILL.md) |
+| 実装前の事前調査 | [pre-impl-research](../pre-impl-research/SKILL.md) |
+| TDD の Green 実装 | [tdd-green-impl](../tdd-green-impl/SKILL.md) |
+| Stacked PR の運用 | [gh-stack](../gh-stack/SKILL.md) |
 
 ## 合意済みの要求が変わるとき
 
