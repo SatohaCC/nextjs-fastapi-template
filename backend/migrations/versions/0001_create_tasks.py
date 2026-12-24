@@ -19,6 +19,9 @@ def _has_legacy_table() -> bool:
         return False
 
     connection = op.get_bind()
+    if connection.dialect.name != "sqlite":
+        # 既存テーブルの引き継ぎは SQLite のみが対象。PostgreSQL などでは新規作成する。
+        return False
     inspector = sa.inspect(connection)
     if not inspector.has_table("tasks"):
         return False
@@ -58,7 +61,7 @@ def _has_legacy_table() -> bool:
 
 
 def _create_tasks_index() -> None:
-    if not op.get_context().as_sql:
+    if not op.get_context().as_sql and op.get_bind().dialect.name == "sqlite":
         sql = op.get_bind().scalar(
             sa.text(
                 "SELECT sql FROM sqlite_master WHERE type = 'index' AND name = :name COLLATE NOCASE"

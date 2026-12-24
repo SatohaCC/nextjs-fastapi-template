@@ -376,6 +376,35 @@ url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a1
 sha256 = "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
 
 [[packages]]
+name = "psycopg"
+version = "3.3.11"
+
+[[packages.wheels]]
+name = "psycopg-3.3.11-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/fb/b2/6d06a808607fd17bd53f2ea5af1f743b59ec798b3619d4fec29e6804f826/psycopg-3.3.11-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "df7bcaeacddfe33dd05bf8d83b1ea575af3a1f79346f6a675f5f78d32eccc94e"
+
+[[packages]]
+name = "psycopg-binary"
+version = "3.3.11"
+
+[[packages.wheels]]
+name = "psycopg_binary-3.3.11-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/48/48/8cdf61f3a61f5290d5366fe0b650a2440c604002f1f4a25cd9ddd72efe18/psycopg_binary-3.3.11-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "0b7a424d3c6f3b9b541168e0b30363ce1191d496b4742fb11420bbaef5bc2c96"
+
+[[packages.wheels]]
+name = "psycopg_binary-3.3.11-cp314-cp314-win_amd64.whl"
+url = "https://files.pythonhosted.org/packages/43/10/0c2505cbc5b1d5f5ba2f8586d79439e302f9fb2814f4256334ab348d6f6d/psycopg_binary-3.3.11-cp314-cp314-win_amd64.whl"
+
+[packages.wheels.hashes]
+sha256 = "25386ac74165bc8908ddf749f864eca6467015f46be7b8fc554bae69c462c420"
+
+[[packages]]
 name = "pydantic"
 version = "2.14.3"
 
@@ -558,6 +587,18 @@ url = "https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8
 sha256 = "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
 
 [[packages]]
+name = "tzdata"
+version = "2026.6"
+marker = "python_full_version == '3.14.*' and implementation_name == 'cpython' and platform_machine == 'AMD64' and platform_python_implementation == 'CPython' and platform_system == 'Windows' and sys_platform == 'win32'"
+
+[[packages.wheels]]
+name = "tzdata-2026.6-py2.py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+
+[[packages]]
 name = "uvicorn"
 version = "0.54.0"
 
@@ -653,6 +694,7 @@ requirements = [
     "hypothesis>=6.120",
     "import-linter>=2.1",
     "mypy>=1.14.0",
+    "psycopg[binary]>=3.2,<4",
     "pydantic-settings>=2.8,<3",
     "pydantic>=2.7,<3",
     "pytest>=8.3.0",
